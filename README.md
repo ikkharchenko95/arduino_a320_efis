@@ -19,19 +19,31 @@ Consists of:
 - button for change baro type: inHg or hPa
 - encoder for change pressure and change baro mode (STD or specific pressure) during press on encoder button
 
+The pressure has its own restrictions:
+- 779 - 1100 hPa
+- 23.00 - 32.48 inHg
+(refers to logic of ToLiss A321 in XPlane)
+
 ### [a320_efis_korry_buttons](a320_efis_korry_buttons)
 
 Each physical Korry button has 4 wires:
-- GND
 - Green LED (with 300 Ohm resistor)
 - White LED (with 300 Ohm resistor)
 - Tact button (each button has resistor with custom resistance)
+- Common GND
+(GND for two LEDs and tact button is common for the whole button and has its own wire)
 
 There are 2 lines of buttons:
 - A0: FD, LS
 - A1: CSTR, WPT, VOR.D, NDB, ARPT
 
-Resistance of each button:
+So we have 1x2 and 1x6 matrix keyboards on each line.
+
+Wires for tact button, GND, and white LEDs are connected separately through WAGO electrical terminals.  
+Wires for green LED are connected directly to the arduino pins.  
+
+#### Resistance of each button in line
+
 Line A0:
 - FD - 100 Ohm
 - LS - 6.8 kOhm
