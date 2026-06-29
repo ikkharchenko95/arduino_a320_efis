@@ -53,17 +53,11 @@ void processStdButton() {
 void handleStdButtonStateChange() {
   if (stdButtonState == LOW) {
     isStdModeActive = !isStdModeActive;
-
+    
     if (isStdModeActive) {
-      pressureHpa = 1013;
-      pressureInHgX100 = 2992;
       Serial.print(COMMAND_PREFIX);
       Serial.println("PULL_STD:ON");
     } else {
-      pressureHpa = 1013;
-      pressureInHgX100 = 2992;
-      outputBarometricValueToDisplay();
-      lastDisplayUpdate = millis();
       Serial.print(COMMAND_PREFIX);
       Serial.println("PULL_STD:OFF");
     }
@@ -102,10 +96,7 @@ bool debounceBaroTypeButton(bool currentBaroTypeReading) {
 }
 
 void handleBaroTypeButtonStateChange() {
-  if (baroTypeButtonState == HIGH) {
-    return;
-  }
-  isInHgMode = !isInHgMode;
+  isInHgMode = baroTypeButtonState == LOW;
 
   Serial.print(COMMAND_PREFIX);
   Serial.print("BARO_TYPE:");
