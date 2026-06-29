@@ -33,13 +33,9 @@ void parseCommand(String command) {
 
   if (command == "PULL_STD:ON") {
     isStdModeActive = true;
-    pressureHpa = 1013;
-    pressureInHgX100 = 2992;
     isGotCommandFromSerial = true;
   } else if (command == "PULL_STD:OFF") {
     isStdModeActive = false;
-    pressureHpa = 1013;
-    pressureInHgX100 = 2992;
     isGotCommandFromSerial = true;
   } else if (command.startsWith("BARO_TYPE:")) {
     String valueStr = command.substring(10);
