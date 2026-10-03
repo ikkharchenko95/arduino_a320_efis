@@ -2,14 +2,12 @@
 
 void setup() {
   initSerial();
-  setupLedPins();
+  setupPins();
 
   updateAllLeds();
 }
 
 void loop() {
-  processFirstLedLine();
-
-  processSecondLedLine();
+  processAllButtons();
 }
 

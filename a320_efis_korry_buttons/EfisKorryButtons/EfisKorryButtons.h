@@ -3,8 +3,15 @@
 
 #include <Arduino.h>
 
-#define LINE_1 A0
 #define LINE_2 A1
+
+#define BUTTON_FD A5
+#define BUTTON_LS A4
+#define BUTTON_CSTR 11
+#define BUTTON_WPT A1
+#define BUTTON_VOR A0
+#define BUTTON_NDB 12
+#define BUTTON_ARPT 13
 
 #define LED_FD 3
 #define LED_LS 4
@@ -17,11 +24,22 @@
 #define COMMAND_PREFIX "EFIS_KORRY_BUTTONS:1:"
 #define PING_COMMAND "EFIS_KORRY_BUTTONS:1:PING:PONG"
 
+struct DigitalButton {
+  const uint8_t pin;          // Номер пина (например, BUTTON_FD или цифровой пин 1, 2, 3...)
+  const uint8_t ledPin;       // Номер пина для зелёного светодиода
+  int lastState;              // Предыдущее состояние пина
+  bool stateTarget;           // Ссылка на флаг режима (stateFD, stateCSTR и т.д.)
+  const char *name;           // Наименование кнопки
+  unsigned long lastDebounce; // Индивидуальный таймер для этой кнопки
+};
+
 // Обработка LED
-void setupLedPins();
+void setupPins();
 void updateAllLeds();
-void processFirstLedLine();
-void processSecondLedLine();
+bool checkButton(DigitalButton &btn);
+void processAllButtons();
+void updateLed(uint8_t ledPin, bool lastPinState);
+void updateAllLeds();
 
 // Обработка Serial
 void initSerial();

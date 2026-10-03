@@ -3,12 +3,31 @@
 RoseState roseState;
 
 // Rose state code
-RoseState getRoseState(int pinValue) {
-  if (pinValue >= 1013) { return ROSE_LS; }
-  if (pinValue >= 842)  { return ROSE_VOR; }
-  if (pinValue >= 615)  { return ROSE_NAV; }
-  if (pinValue >= 412)  { return ROSE_ARC; }
-  return ROSE_PLAN;
+RoseState getRoseState() {
+  byte enabledPin = 0;
+
+  for (byte pin : (byte[])ROSE_PINS) {
+    if (digitalRead(pin) == LOW) {
+      enabledPin = pin;
+      break;
+    }
+  }
+
+  switch (enabledPin) {
+    case ROSE_LS_PIN:
+      return ROSE_LS;
+    case ROSE_VOR_PIN:
+      return ROSE_VOR;
+    case ROSE_NAV_PIN:
+      return ROSE_NAV;
+    case ROSE_ARC_PIN:
+      return ROSE_ARC; 
+    case ROSE_PLAN_PIN:
+      return ROSE_PLAN;
+    case ROSE_ENG_PIN:
+    default:
+      return ROSE_ENG;
+  }
 }
 
 String getHumanReadableRoseState(RoseState state) {
@@ -25,22 +44,30 @@ String getHumanReadableRoseState(RoseState state) {
     case ROSE_ARC: {
       return "MAP_MODE:ARC";
     }
-    case ROSE_PLAN: 
-    default: {
+    case ROSE_PLAN: {
       return "MAP_MODE:PLAN";
+    }
+    case ROSE_ENG: {
+      return "MAP_MODE:ENG";
+    }
+    default: {
+      return "MAP_MODE:ENG";
     }
   }
 }
 
+
 void initializeRoseValue() {
-  int pinValue = analogRead(ROSE_POTENTIOMETER_PIN);
-  roseState = getRoseState(pinValue);
+  for (byte pin : (byte[])ROSE_PINS) {
+    pinMode(pin, INPUT_PULLUP);
+  }
+
+  roseState = getRoseState();
   sendCommand(getHumanReadableRoseState(roseState));
 }
 
 void processRoseValue() {
-  int pinValue = analogRead(ROSE_POTENTIOMETER_PIN);
-  RoseState currentRoseState = getRoseState(pinValue);
+  RoseState currentRoseState = getRoseState();
 
   if (currentRoseState != roseState) {
     roseState = currentRoseState;

@@ -6,13 +6,28 @@
 #define COMMAND_PREFIX "EFIS_MAP_TUMBLERS:1:"
 #define PING_COMMAND "EFIS_MAP_TUMBLERS:1:PING:PONG"
 
-#define ADF_VOR_SELECTOR_1_PIN_UP 2
-#define ADF_VOR_SELECTOR_1_PIN_DOWN 3
-#define ADF_VOR_SELECTOR_2_PIN_UP 4
-#define ADF_VOR_SELECTOR_2_PIN_DOWN 5
+#define ADF_VOR_SELECTOR_1_PIN_UP A2
+#define ADF_VOR_SELECTOR_1_PIN_DOWN A3
+#define ADF_VOR_SELECTOR_2_PIN_UP A5
+#define ADF_VOR_SELECTOR_2_PIN_DOWN A4
 
-#define ROSE_POTENTIOMETER_PIN A0
-#define MAP_SCALE_POTENTIOMETER_PIN A1
+#define ROSE_LS_PIN 2
+#define ROSE_VOR_PIN 3
+#define ROSE_NAV_PIN 4
+#define ROSE_ARC_PIN 5
+#define ROSE_PLAN_PIN 6
+#define ROSE_ENG_PIN 7
+
+#define ROSE_PINS {ROSE_LS_PIN, ROSE_VOR_PIN, ROSE_NAV_PIN, ROSE_ARC_PIN, ROSE_PLAN_PIN, ROSE_ENG_PIN}
+
+#define MAP_SCALE_10_PIN 8
+#define MAP_SCALE_20_PIN 9
+#define MAP_SCALE_40_PIN 10
+#define MAP_SCALE_80_PIN 11
+#define MAP_SCALE_160_PIN 12
+#define MAP_SCALE_320_PIN 13
+
+#define MAP_SCALE_PINS {MAP_SCALE_10_PIN, MAP_SCALE_20_PIN, MAP_SCALE_40_PIN, MAP_SCALE_80_PIN, MAP_SCALE_160_PIN, MAP_SCALE_320_PIN}
 
 // Enums
 enum RoseState {
@@ -20,7 +35,8 @@ enum RoseState {
   ROSE_VOR,
   ROSE_NAV,
   ROSE_ARC,
-  ROSE_PLAN
+  ROSE_PLAN,
+  ROSE_ENG
 };
 
 enum MapScaleState {
@@ -46,13 +62,13 @@ String getHumanReadableSelectorState(int selectorNumber, SelectorState state);
 SelectorState getSelectorState(int pinUp, int pinDown);
 
 // Обработка энкодера Rose
-RoseState getRoseState(int pinValue);
+RoseState getRoseState();
 String getHumanReadableRoseState(RoseState state);
 void initializeRoseValue();
 void processRoseValue();
 
 // Обработка энкодера Map Scale
-MapScaleState getMapScaleState(int pinValue);
+MapScaleState getMapScaleState();
 String getHumanReadableMapScaleState(MapScaleState state);
 void initializeMapScaleValue();
 void processMapScaleValue();
